@@ -5,7 +5,7 @@ import time
 from pathlib import Path
 
 OUT = Path('/run')
-CONFIG = json.loads((OUT / 'CONFIG.json').read_text())
+CONFIG = json.loads((OUT / 'config.json').read_text())
 REPLICAS = []
 
 def start(command, name):
@@ -22,6 +22,8 @@ def wait_for(predicate, message):
         if predicate():
             print(message, flush=True)
             return
+        if time.monotonic() >= deadline:
+            raise SystemExit(f'Timeout: {message}')
         time.sleep(0.1)
 
 def all_logged(marker):
@@ -43,10 +45,10 @@ try:
             '1', 'alea', str(i), '4', '1', '/run/parties.json', f'/run/replica{i}.results',
         ], f'replica{i}'))
     client = start(['sh', '/workload/run.sh', '/run/input.csv', '/run/sent.csv'], 'client0')
-    deadline = time.monotonic() + CONFIG['client_timeOUT_seconds']
+    deadline = time.monotonic() + CONFIG['client_timeout_seconds']
     wait_for(lambda: all_logged(b'Waiting for clients to come up...Done'), 'Client has just started')
-    wait_for(lambda: all_logged(b'Waiting for REPLICAS to come up...Done'), 'All replicas hasve just started')
-    wait_for(sent_first, 'Запросы начались')
+    wait_for(lambda: all_logged(b'Waiting for replicas to come up...Done'), 'All replicas hasve just started')
+    wait_for(sent_first, 'Requests begin')
     wait_for(lambda: client.poll() == 0, 'Client has just finished')
     with (OUT / 'sent.csv').open() as sent:
         submitted = sum(1 for _ in csv.DictReader(sent))
@@ -61,4 +63,4 @@ finally:
     for replica in REPLICAS:
         replica.terminate()
     for replica in REPLICAS:
-        replica.wait(timeOUT=10)
+        replica.wait(timeout=15)
