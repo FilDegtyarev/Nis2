@@ -10,7 +10,7 @@ REPLICAS = []
 
 def start(command, name):
     with (OUT / f'{name}.log').open('w') as log:
-        return subprocess.Popen(command, stdOUT=log, stderr=subprocess.STDOUT)
+        return subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
 
 def wait_for(predicate, message):
     while True:
