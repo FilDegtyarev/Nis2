@@ -1,8 +1,11 @@
 import csv
+import json
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
+
+from delivery import check_delivery
 
 
 def read_rows(path, errors):
@@ -99,11 +102,25 @@ def validate(run):
     expected = Counter(tid % 4 for tid in inputs)
     for replica in range(4):
         report.append(f"- Реплика {replica}, пары: {expected[replica]} / {pairs[replica]}.")
+    version = 1
+    config = run / "config.json"
+    try:
+        metadata = json.loads(config.read_text()) if config.exists() else {}
+        version = metadata.get("measurement_version", 1)
+        if (run / "client-events.csv").exists() and version not in (2, 3):
+            errors.append("config.json: missing or unsupported measurement version for client events")
+        if version in (2, 3) or (run / "client-events.csv").exists():
+            report.extend(check_delivery(run, inputs, errors, version >= 3))
+        elif version != 1:
+            errors.append(f"Unknown measurement version {version}")
+    except (ValueError, OSError) as error:
+        errors.append(f"config.json: {error}")
     if errors:
         report.extend(["", "Проверка не пройдена.", ""])
         report.extend(f"- {error}" for error in errors)
     else:
-        report.extend(["", f"Проверка пройдена. Медиана: {median(row[-1] for row in rows)} мс."])
+        label = "Медиана локального in/out" if version in (2, 3) else "Медиана"
+        report.extend(["", f"Проверка пройдена. {label}: {median(row[-1] for row in rows)} мс."])
     result = "\n".join(report) + "\n"
     (run / "validation.md").write_text(result)
     print(result, end="")

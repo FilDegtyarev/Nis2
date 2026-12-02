@@ -1,0 +1,145 @@
+Setting Utils out file...Done
+Loading cached keys...Done
+Loading replicas from file...Done
+Loading clients from file...Done
+Setting up transport channels...Done
+Waiting for replicas to come up...Done
+Waiting for clients to come up...Done
+input true for BA-0
+Deciding via early ABA
+input true for BA-1
+Deciding via early ABA
+input true for BA-2
+Deciding via early ABA
+deliver,0
+deliver,2
+deliver,1
+input true for BA-3
+Deciding via early ABA
+input true for BA-4
+deliver,3
+Deciding via early ABA
+deliver,4
+input true for BA-5
+Deciding via early ABA
+deliver,5
+input true for BA-6
+Deciding via early ABA
+deliver,6
+input true for BA-7
+Deciding via early ABA
+deliver,7
+input true for BA-8
+Deciding via early ABA
+deliver,8
+input true for BA-9
+Deciding via early ABA
+deliver,9
+input true for BA-10
+Deciding via early ABA
+deliver,10
+input true for BA-11
+Deciding via early ABA
+deliver,11
+input true for BA-12
+Deciding via early ABA
+deliver,12
+input true for BA-13
+Deciding via early ABA
+deliver,13
+input true for BA-14
+Deciding via early ABA
+deliver,14
+input true for BA-15
+Deciding via early ABA
+deliver,15
+input true for BA-16
+Deciding via term at round (0)
+deliver,16
+Deciding via early ABA
+input true for BA-17
+Deciding via early ABA
+deliver,17
+input true for BA-18
+Deciding via early ABA
+deliver,18
+input true for BA-19
+Deciding via early ABA
+deliver,19
+input true for BA-20
+Deciding via early ABA
+deliver,20
+input true for BA-21
+Deciding via early ABA
+deliver,21
+input true for BA-22
+Deciding via early ABA
+deliver,22
+input true for BA-23
+deliver,23
+input true for BA-24
+Deciding via early ABA
+deliver,24
+input true for BA-25
+Deciding via early ABA
+deliver,25
+input true for BA-26
+Deciding via early ABA
+deliver,26
+input true for BA-27
+Deciding via early ABA
+deliver,27
+input true for BA-28
+Deciding via early ABA
+deliver,28
+input true for BA-29
+Deciding via early ABA
+deliver,29
+Deciding via term at round (0)
+input true for BA-30
+Deciding via early ABA
+deliver,30
+input true for BA-31
+Deciding via early ABA
+deliver,31
+input true for BA-32
+Deciding via early ABA
+deliver,32
+input true for BA-33
+Updating round 0
+deliver,33
+input true for BA-34
+Deciding via early ABA
+deliver,34
+input true for BA-35
+Deciding via early ABA
+deliver,35
+input true for BA-36
+Deciding via early ABA
+deliver,36
+Deciding via term at round (1)
+input true for BA-37
+Deciding via term at round (0)
+Deciding via term at round (0)
+Deciding via term at round (1)
+input true for BA-38
+deliver,37
+deliver,38
+input true for BA-39
+Deciding via early ABA
+deliver,39
+Deciding via term at round (0)
+Replication request stream closed.
+Error on confirmation.
+io.grpc.StatusRuntimeException: UNAVAILABLE: Cancelling all calls
+	at io.grpc.Status.asRuntimeException(Status.java:535)
+	at io.grpc.stub.ClientCalls$StreamObserverToCallListenerAdapter.onClose(ClientCalls.java:478)
+	at io.grpc.internal.ClientCallImpl.closeObserver(ClientCallImpl.java:557)
+	at io.grpc.internal.ClientCallImpl.access$300(ClientCallImpl.java:69)
+	at io.grpc.internal.ClientCallImpl$ClientStreamListenerImpl$1StreamClosed.runInternal(ClientCallImpl.java:738)
+	at io.grpc.internal.ClientCallImpl$ClientStreamListenerImpl$1StreamClosed.runInContext(ClientCallImpl.java:717)
+	at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)
+	at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:133)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)

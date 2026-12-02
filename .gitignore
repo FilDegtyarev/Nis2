@@ -1,4 +1,7 @@
 /external/
 /runs/*
 !/runs/kt2-20261202-213412/
+!/runs/kt2-confirmed/
+!/runs/kt2-callback-order/
+!/runs/kt2-serial-repeat/
 __pycache__/
