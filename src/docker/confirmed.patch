@@ -1,0 +1,15 @@
+--- a/alea-java/client/src/main/java/pt/ulisboa/tecnico/client/domain/Client.java
++++ b/alea-java/client/src/main/java/pt/ulisboa/tecnico/client/domain/Client.java
+@@ -64,0 +65 @@
++    private final AtomicLong confirmed = new AtomicLong(0);
+@@ -126 +127 @@
+-        confirmed++;
++        confirmed.incrementAndGet();
+@@ -315 +316 @@
+-        confirmed = 0;
++        confirmed.set(0);
+@@ -344,0 +346 @@
++        long confirmedCount = confirmed.get();
+@@ -346 +348 @@
+-            duration, confirmed, confirmed/duration);
++            duration, confirmedCount, confirmedCount/duration);
