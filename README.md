@@ -10,11 +10,12 @@
 
 ## Запуск КТ-2
 
-Из корня репозитория выполните обе команды.
+Выполните команды из корня репозитория.
 
 ```bash
 bash src/build.sh
 python3 src/run_checkpoint2.py --input src/workload/40.csv --out runs/kt2-01
+python3 src/analysis/validate.py runs/kt2-01
 ```
 
 ## Внешний клиент КТ-2
