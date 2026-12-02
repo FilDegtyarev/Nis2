@@ -15,9 +15,9 @@ RUN find bls \( -name '*.o' -o -name '*.d' -o -name '*.a' -o -name '*.so' \) -de
     make -C bls/mcl -j4 lib/libmcl.a && \
     make -C bls/ffi/java JAVA_INC_DIR=/usr/lib/jvm/java-17-openjdk-amd64/include test
 
-COPY confirmed.patch /tmp/confirmed.patch
+COPY confirmed.patch delivery.patch /tmp/
 
-RUN patch -d /src -p1 < /tmp/confirmed.patch
+RUN patch -d /src -p1 < /tmp/confirmed.patch && patch -d /src -p1 < /tmp/delivery.patch
 RUN --mount=type=cache,target=/root/.m2 mvn -B -ntp -Dmaven.test.skip=true clean package
 RUN java -Djava.library.path=bls/lib -jar replica/target/replica-1.0-SNAPSHOT.jar -g 4
 

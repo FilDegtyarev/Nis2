@@ -41,7 +41,7 @@ try:
     print('Replicas and client: begin statrup', flush=True)
     for i in range(4):
         REPLICAS.append(start([
-            'java', '-Xms128m', '-Xmx512m', '-jar', '/alea/replica.jar',
+            'java', '-Dcheckpoint.delivery=true', '-Xms128m', '-Xmx512m', '-jar', '/alea/replica.jar',
             '1', 'alea', str(i), '4', '1', '/run/parties.json', f'/run/replica{i}.results',
         ], f'replica{i}'))
     client = start(['sh', '/workload/run.sh', '/run/input.csv', '/run/sent.csv'], 'client0')

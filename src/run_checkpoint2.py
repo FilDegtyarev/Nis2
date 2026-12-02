@@ -1,9 +1,11 @@
 import argparse
 import csv
+import hashlib
 import json
 import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 
@@ -14,8 +16,9 @@ args = parser.parse_args()
 
 out = args.out.resolve()
 out.mkdir(parents=True)
-print(f'Журналы: {out}', flush=True)
-workload = Path(__file__).resolve().parent / 'workload'
+print(f'Run directory: {out}', flush=True)
+src = Path(__file__).resolve().parent
+workload = src / 'workload'
 shutil.copyfile(args.input, out / 'input.csv')
 with (out / 'input.csv').open() as source:
     count = sum(1 for _ in csv.DictReader(source))
@@ -23,6 +26,12 @@ with (out / 'input.csv').open() as source:
 revision = '543786ef199a'
 image = json.loads(subprocess.check_output(['docker', 'image', 'inspect', f'alea-bft:{revision}']))[0]
 config = {
+    'measurement_version': 3, 'faults': 0, 'confirmation_threshold': 2,
+    'replica_dispatch': 'serialized input and message handling',
+    'source_sha256': {path: hashlib.sha256((src / path).read_bytes()).hexdigest() for path in
+                      ('build.sh', 'docker/Dockerfile', 'docker/delivery.patch', 'docker/confirmed.patch',
+                       'docker/run.py', 'run_checkpoint2.py', 'workload/client.py', 'workload/run.sh',
+                       'analysis/validate.py', 'analysis/delivery.py')},
     'revision': revision, 'image_id': image['Id'], 'platform': 'linux/amd64',
     'protocol': 'alea', 'replicas': 4, 'client_id': 0, 'batch_size': 1,
     'requests': count, 'requests_per_second': 10, 'payload_bytes': 128,
@@ -49,3 +58,5 @@ try:
             raise SystemExit(process.returncode)
 finally:
     subprocess.run(['docker', 'rm', '-f', container], check=True, stdout=subprocess.DEVNULL)
+
+sys.exit(subprocess.call([sys.executable, src / 'analysis/validate.py', out]))
