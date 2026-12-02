@@ -1,0 +1,14 @@
+{
+  "revision": "543786ef199a",
+  "image_id": "sha256:f485748a3ab0b409e04abfb0ee1e430d4712bdc15483165e4abd09784af3de2b",
+  "platform": "linux/amd64",
+  "protocol": "alea",
+  "replicas": 4,
+  "client_id": 0,
+  "batch_size": 1,
+  "requests": 40,
+  "requests_per_second": 10,
+  "payload_bytes": 128,
+  "drain_seconds": 5,
+  "client_timeout_seconds": 64
+}
