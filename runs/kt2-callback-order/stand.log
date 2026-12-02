@@ -1,0 +1,6 @@
+Starting four replicas and one client
+Client has just started
+All replicas are ready
+Requests begin
+Client has just finished
+Sent 40 requests. Drain time (seconds): 5
