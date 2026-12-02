@@ -1,0 +1,28 @@
+--- a/alea-java/contract/src/main/proto/ClientService.proto
++++ b/alea-java/contract/src/main/proto/ClientService.proto
+@@ -5,0 +6 @@
++  oneof sender { int32 replica = 2; }
+--- a/alea-java/replica/src/main/java/pt/ulisboa/tecnico/replica/domain/grpc/StateMachineServiceImpl.java
++++ b/alea-java/replica/src/main/java/pt/ulisboa/tecnico/replica/domain/grpc/StateMachineServiceImpl.java
+@@ -103,0 +104,9 @@
++        if (Boolean.getBoolean("checkpoint.delivery")) {
++            long delivered = new java.math.BigInteger(1, payload).longValueExact();
++            synchronized (this) {
++                System.out.println("deliver," + delivered);
++                getSo(0).onNext(ConfirmRequest.newBuilder()
++                        .setTid(delivered).setReplica(replica.getId()).build());
++            }
++        }
++
+--- a/alea-java/replica/src/main/java/pt/ulisboa/tecnico/replica/domain/Replica.java
++++ b/alea-java/replica/src/main/java/pt/ulisboa/tecnico/replica/domain/Replica.java
+@@ -196 +196 @@
+-    public void handleMessage(String data) {
++    public synchronized void handleMessage(String data) {
+@@ -207 +207 @@
+-    public void submit(Transaction t) {
++    public synchronized void submit(Transaction t) {
+@@ -215,0 +216,3 @@
++            if (Boolean.getBoolean("checkpoint.delivery")) {
++                System.out.println("block," + block.getNumber() + "," + new java.math.BigInteger(1, entry).longValueExact());
++            }
