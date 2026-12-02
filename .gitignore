@@ -1,0 +1,4 @@
+/external/
+/runs/*
+!/runs/kt2-20261202-213412/
+__pycache__/
